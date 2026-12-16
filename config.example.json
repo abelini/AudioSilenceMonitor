@@ -1,0 +1,15 @@
+{
+  "stationName": "Radio UAS",
+  "inputDeviceName": null,
+  "sampleRate": 44100,
+  "blockDurationSeconds": 1.0,
+  "silenceThresholdRms": 0.01,
+  "silenceDurationSeconds": 30,
+  "notificationCooldownSeconds": 300,
+  "deviceRetrySeconds": 15,
+  "telegramRetryAttempts": 3,
+  "heartbeatEnabled": false,
+  "heartbeatHour": 9,
+  "logDirectory": "logs",
+  "logLevel": "INFO"
+}

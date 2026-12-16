@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silence-monitor"
+version = "0.1.0"
+description = "Monitor de silencio de audio con notificación a Telegram"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "sounddevice>=0.4.6",
+    "numpy>=1.24",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+
+[[tool.mypy.overrides]]
+module = "sounddevice.*"
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+ignore = ["N802", "N803", "N806", "E402"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/silencemonitor/app_config.py" = ["N815"]
+"src/silencemonitor/audio_device_info.py" = ["N815"]
+"src/silencemonitor/gui/device_level_summary.py" = ["N815"]
+
+[tool.coverage.run]
+source = ["src/silencemonitor"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

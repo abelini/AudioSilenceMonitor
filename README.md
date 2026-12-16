@@ -107,7 +107,7 @@ Procedimiento recomendado:
 
 1. Corre la calibración con el audio normal de la radio y anota el RMS
    habitual (y el más bajo durante pasajes tranquilos).
-2. Correla de nuevo en silencio real (sin señal en la línea) y anota el RMS
+2. Córrela de nuevo en silencio real (sin señal en la línea) y anota el RMS
    máximo de ese piso de ruido.
 3. Ajusta `silenceThresholdRms` en `config.json` con un valor entre ambos:
    por encima del máximo silencio y por debajo del audio más bajo que quieras
@@ -248,22 +248,22 @@ con una sesión remota (AnyDesk/RDP) basta la carpeta de arriba.
    programa cree `logs\`; el `.env` lo completa la ventana.
 2. Abre el exe con doble clic (sin argumentos abre la **ventana de
    configuración**; no hace falta Python ni consola en esa máquina).
-3. En la lista de dispositivos elegí la línea de entrada: el medidor en
+3. En la lista de dispositivos elige la línea de entrada: el medidor en
    vivo muestra el nivel de la fuente elegida. Con la radio al aire la
    barra se mueve («Con audio»); en un horario sin transmisión deben
    seguir llegando bloques con nivel bajo («Silencio»). Si no llegan
    bloques, esa fuente no sirve. La correcta es la que sigue el sonido
    de la radio, no la «Mezcla estéreo» (que captura lo que esa PC
    reproduce) ni el micrófono ambiente.
-4. Ajustá el umbral de silencio con el medidor a la vista y pulsá
+4. Ajusta el umbral de silencio con el medidor a la vista y pulsa
    **«Usar esta fuente»**: guarda la elección en `config.json`.
-5. Completá token y chat id(s) de Telegram y guardalos en el `.env` junto
+5. Completa token y chat id(s) de Telegram y guárdalos en el `.env` junto
    al exe: el token ya guardado se precarga enmascarado con asteriscos y
-   el chat id se ve visible; podés poner varios ids separados por comas
+   el chat id se ve visible; puedes poner varios ids separados por comas
    para avisar a varias personas/grupos (el envío vale solo si reciben
-   todos). Usá **«Probar Telegram»** para confirmar.
+   todos). Usa **«Probar Telegram»** para confirmar.
 6. **«Iniciar monitoreo»** deja el servicio corriendo en segundo plano;
-   podés cerrar la ventana y la sesión remota. Para el arranque
+   puedes cerrar la ventana y la sesión remota. Para el arranque
    automático, la tarea del Programador lanza el exe con `--monitor`.
 
 Solo hay que recompilar si cambia el **código**; los ajustes de
@@ -357,8 +357,8 @@ con señal depende de la calibración manual.
 | Alertas por cualquier pausa | Umbral calibrado demasiado alto o `silenceDurationSeconds` demasiado corto. |
 | Muchos avisos de «cola de audio llena» en el log | La PC no da abasto para procesar en tiempo real; revisa la carga del equipo. Esos bloques se descartan, el monitoreo sigue. |
 | El exe no arranca en la PC destino | Debe estar junto a su `config.json` y `.env`; la tarea debe «Iniciar en» esa carpeta. Revisa la excepción del antivirus. |
-| Doble clic al exe y «no pasa nada» | Es el modo servicio (`--monitor`), pensado para no mostrar ventana: la actividad queda en `logs\silence-monitor.log`. Para configurar, ábrelo sin argumentos: muestra la ventana de selección de fuente. |
-| La ventana dice «No llegaron bloques» | Esa fuente no entrega audio (muteada, deshabilitada o incompatible): elegí otra de la lista y mirá el medidor. En WASAPI los endpoints estéreo se abren con sus canales nativos y se mezclan a mono; no fuerces una entrada que no sigue el sonido de la radio. |
+| Lancé el exe con `--monitor` y no veo ninguna ventana | Es el comportamiento esperado del modo servicio: corre sin ventana y su actividad queda en `logs\silence-monitor.log`. Para configurar, ábrelo **sin argumentos**: muestra la ventana de selección de fuente. |
+| La ventana dice «No llegaron bloques» | Esa fuente no entrega audio (muteada, deshabilitada o incompatible): elige otra de la lista y mira el medidor. En WASAPI los endpoints estéreo se abren con sus canales nativos y se mezclan a mono; no fuerces una entrada que no sigue el sonido de la radio. |
 
 ## Seguridad
 

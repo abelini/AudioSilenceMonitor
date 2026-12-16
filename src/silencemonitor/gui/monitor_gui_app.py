@@ -347,7 +347,7 @@ class MonitorGuiApp:
                 f"Configuración: problema — {self._configError or ''}"
             )
             return
-        secretsText = "sin configurar (completá los campos de abajo y guardalos)"
+        secretsText = "sin configurar (completa los campos de abajo y guárdalos)"
         if self._hasTelegramSecrets() and self._config is not None:
             chatCount = len(
                 TelegramChatIdParser().parse(self._config.telegramChatId)
@@ -477,7 +477,7 @@ class MonitorGuiApp:
         self._stopCurrentSampling()
         self._meterValueVar.set(0.0)
         self._levelTextVar.set("RMS: — | dBFS: —")
-        self._stateTextVar.set("Medición detenida. Elegí una fuente para medir.")
+        self._stateTextVar.set("Medición detenida. Elige una fuente para medir.")
 
     def _pollLevelQueue(self) -> None:
         """
@@ -528,7 +528,7 @@ class MonitorGuiApp:
         threshold = self._parseThreshold()
         if threshold is None:
             self._stateTextVar.set(
-                "Umbral inválido: escribí un número entre 0 y 1."
+                "Umbral inválido: escribe un número entre 0 y 1."
             )
         elif rms >= threshold:
             self._stateTextVar.set("Con audio (por encima del umbral).")
@@ -569,7 +569,7 @@ class MonitorGuiApp:
             return
         if self._selectedDevice is None:
             messagebox.showerror(
-                "Sin fuente elegida", "Elegí primero un dispositivo de la lista."
+                "Sin fuente elegida", "Elige primero un dispositivo de la lista."
             )
             return
         threshold = self._parseThreshold()
@@ -637,7 +637,7 @@ class MonitorGuiApp:
         """
         if self._config is None or not self._hasTelegramSecrets():
             self._statusVar.set(
-                "Faltan los datos de Telegram: completalos y guardalos primero."
+                "Faltan los datos de Telegram: complétalos y guárdalos primero."
             )
             return
         self._statusVar.set("Probando Telegram…")
@@ -669,7 +669,7 @@ class MonitorGuiApp:
             result = "Telegram: notificación de prueba enviada correctamente."
         else:
             result = (
-                "Telegram: no se pudo enviar la prueba. Revisá token, "
+                "Telegram: no se pudo enviar la prueba. Revisa el token, "
                 "chat id y conexión; el detalle está en el log."
             )
         self._levelQueue.put((-1, "telegram", 0.0, 0.0, result))
@@ -683,7 +683,7 @@ class MonitorGuiApp:
         """
         if self._config is None or not self._hasTelegramSecrets():
             self._statusVar.set(
-                "Faltan los datos de Telegram: completalos y guardalos primero."
+                "Faltan los datos de Telegram: complétalos y guárdalos primero."
             )
             return
         if self._selectedDevice is not None and (
@@ -692,7 +692,7 @@ class MonitorGuiApp:
             != self._config.inputDeviceName.casefold()
         ):
             self._statusVar.set(
-                "Primero guardá la fuente elegida con «Usar esta fuente»."
+                "Primero guarda la fuente elegida con «Usar esta fuente»."
             )
             return
         self._stopCurrentSampling()
@@ -763,7 +763,7 @@ class MonitorGuiApp:
         if self._monitorRunningByGui and not runningNow and not self._closing:
             self._monitorRunningByGui = False
             self._statusVar.set(
-                "El monitoreo iniciado desde la ventana se detuvo; revisá el log."
+                "El monitoreo iniciado desde la ventana se detuvo; revisa el log."
             )
         self._startButton.config(
             state=(

@@ -6,7 +6,7 @@ Programador de tareas de Windows usando el argumento `--monitor`.
 
 ## 0) Carpeta de producción (exacta)
 
-Creá `C:\SilenceMonitor\` con **solo** esto:
+Crea `C:\SilenceMonitor\` con **solo** esto:
 
 ```text
 C:\SilenceMonitor\
@@ -22,22 +22,22 @@ No hace falta Python, `main.py` ni `.venv` en esa máquina.
 
 1. Doble clic en `C:\SilenceMonitor\silence-monitor.exe` (**sin argumentos**).
    Se abre la ventana de configuración.
-2. Elegí tu línea de entrada en la lista y mirá el medidor en vivo: con la
+2. Elige tu línea de entrada en la lista y mira el medidor en vivo: con la
    radio al aire debe marcar «Con audio»; en horario sin transmisión,
    «Silencio» con bloques llegando.
-3. Ajustá el umbral si hace falta y pulsá **«Usar esta fuente»** (guarda la
+3. Ajusta el umbral si hace falta y pulsa **«Usar esta fuente»** (guarda la
    elección en `config.json`).
 4. Si el `.env` ya existe, vas a ver el token enmascarado con asteriscos y
-   el chat id visible; si no, completalos (varios chats separados por comas),
-   guardalos con **«Guardar datos de Telegram»** y usá **«Probar Telegram»**.
-5. **Cerrá la ventana** (la X). No pulses «Iniciar monitoreo»: desde ahora
+   el chat id visible; si no, complétalos (varios chats separados por comas),
+   guárdalos con **«Guardar datos de Telegram»** y usa **«Probar Telegram»**.
+5. **Cierra la ventana** (la X). No pulses «Iniciar monitoreo»: desde ahora
    manda la tarea.
 
 ## 2) Crear la tarea programada
 
-1. `Win+R` → escribí `taskschd.msc` → Enter.
+1. `Win+R` → escribe `taskschd.msc` → Enter.
 2. A la derecha, **«Crear tarea...»** (no «Crear tarea básica»).
-3. Completá exactamente así:
+3. Completa exactamente así:
 
 | Pestaña | Campo | Valor exacto |
 |---|---|---|
@@ -63,8 +63,8 @@ No hace falta Python, `main.py` ni `.venv` en esa máquina.
 
 ## 3) Arrancarla y verificar
 
-1. Seleccioná la tarea → a la derecha, **«Ejecutar»**.
-2. Esperá 10 segundos y abrí `C:\SilenceMonitor\logs\silence-monitor.log`.
+1. Selecciona la tarea → a la derecha, **«Ejecutar»**.
+2. Espera 10 segundos y abre `C:\SilenceMonitor\logs\silence-monitor.log`.
    Debe terminar así:
 
    ```text
@@ -91,7 +91,7 @@ No hace falta Python, `main.py` ni `.venv` en esa máquina.
   de sesión automático**; sin sesión iniciada, la tarea no corre por
   diseño (el audio solo existe en una sesión interactiva).
 - Después de cambiar fuente o umbral en la GUI, la tarea sigue con la
-  configuración vieja en memoria. Reiniciala: seleccioná la tarea →
+  configuración vieja en memoria. Reiníciala: selecciona la tarea →
   **«Terminar»**, luego **«Ejecutar»**.
 - No uses el botón «Iniciar monitoreo» de la GUI si la tarea ya está
   corriendo: duplicarías el servicio compitiendo por el mismo dispositivo.
@@ -103,11 +103,11 @@ No hace falta Python, `main.py` ni `.venv` en esa máquina.
 
 - **Sin archivo de log**: faltan `config.json` o `.env` en
   `C:\SilenceMonitor\` (con la tarea no se ve el error porque no hay
-  consola). Abrí el exe con doble clic: la GUI muestra el problema arriba
+  consola). Abre el exe con doble clic: la GUI muestra el problema arriba
   de la lista.
 - **«Fallo del dispositivo» cada 15 s en el log**: el nombre guardado no
-  existe en esa PC. Reabrí la GUI, elegí la línea correcta, guardala y
-  reiniciá la tarea (Terminar → Ejecutar).
-- **La tarea figura deshabilitada o nunca corrió**: revisá que el
+  existe en esa PC. Reabre la GUI, elige la línea correcta, guárdala y
+  reinicia la tarea (Terminar → Ejecutar).
+- **La tarea figura deshabilitada o nunca corrió**: revisa que el
   desencadenador sea «Al iniciar sesión» y que la sesión esté iniciada
   con el usuario de la tarea.

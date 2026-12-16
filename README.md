@@ -31,8 +31,10 @@ está en [`docs/especificacion.md`](docs/especificacion.md).
 ## Requisitos
 
 - Windows 10 con una entrada de línea de audio habilitada.
-- Python 3.11 o superior (desarrollado y probado con Python 3.15), con el
-  lanzador `py` disponible — o la ruta a `python.exe` si no está en el `PATH`.
+- Python 3.12 a 3.15 (rango `>=3.12,<3.16` de `pyproject.toml`); para
+  compilar el exe usa exactamente Python 3.15.3 (ver «Versión de Python
+  para compilar el exe»), con el lanzador `py` disponible — o la ruta a
+  `python.exe` si no está en el `PATH`.
 - Una cuenta de Telegram para crear el bot y recibir las alertas.
 
 ## Instalación (Opción A: proyecto Python)
@@ -226,6 +228,27 @@ sesión automático de Windows para esa cuenta de usuario.
 
 Cuando la Opción A esté estable en la máquina de desarrollo, genera el exe
 con las dependencias de desarrollo instaladas:
+
+### Versión de Python para compilar el exe
+
+- **Recomendada para compilar:** Python **3.15.3** (64-bit, Windows).
+  Compruébalo con `py -3.15 --version` (debe imprimir `Python 3.15.3`).
+- **Usada en la última compilación (Release v0.1.0):** Python 3.15.3 con
+  PyInstaller 6.22.3 y estas versiones instaladas: sounddevice 0.5.6,
+  numpy 2.5.5, requests 2.34.2, python-dotenv 1.2.4 y cffi 2.1.1.
+- El rango admitido por el proyecto es `>=3.12,<3.16` (`requires-python`):
+  el mínimo lo impone numpy 2.5.5 y el máximo, PyInstaller 6.22.3
+  (soporta 3.8–3.15; no uses 3.16 o posterior).
+- Soporte oficial en 3.15: numpy, requests y PyInstaller lo declaran;
+  python-dotenv lo prueba en su CI (3.15 y 3.15t, incluido Windows 3.15)
+  aunque sus clasificadores de PyPI llegan a 3.14; sounddevice no declara
+  3.15 ni lo prueba en su CI (llega a 3.14) y depende de que CFFI lo
+  soporte (cffi 2.1.1 sí clasifica 3.15), que es el riesgo residual
+  aceptado al mantener 3.15.3.
+- Al cambiar de versión menor de Python o cualquier dependencia fijada:
+  recrea el `.venv`, instala desde los `requirements*.txt` fijados, corre
+  `pytest`, `ruff` y `mypy --strict`, recompila el exe y haz la prueba de
+  humo de la ventana y de `--monitor` antes de publicar.
 
 ```powershell
 pip install -r requirements-dev.txt

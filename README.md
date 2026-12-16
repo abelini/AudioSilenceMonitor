@@ -195,6 +195,9 @@ Los recordatorios durante un mismo silencio llevan su duración acumulada.
 
 ## Despliegue 24/7 con el Programador de tareas
 
+> Las instrucciones exactas paso a paso, para dejar la tarea corriendo
+> solo con el `.exe`, están en [INSTRUCCIONES.md](INSTRUCCIONES.md).
+
 1. Abre *Programador de tareas → Crear tarea* (no «tarea básica»).
 2. **General:** nombre `Monitor de silencio de audio`; marca «Ejecutar solo
    cuando el usuario haya iniciado sesión» y «Ejecutar con los privilegios
